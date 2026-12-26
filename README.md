@@ -1,0 +1,14 @@
+# OV8ERA public site
+
+Source of https://ov8era.github.io: operational information about the OV8ERA 2 m repeater and the
+TG 238 network, for any ham. Plain HTML and CSS, served as is by GitHub Pages (no build step).
+
+- The site is in Danish only (one set of pages at the root).
+- `style.css`: shared styles (light and dark).
+- Edit a page directly on github.com (pencil icon, then Commit changes); GitHub Pages republishes it
+  within a minute or two.
+
+Rules:
+- Nothing private on this public site: no IP addresses, passwords, keys, Wi-Fi details, site access
+  details or users' personal data.
+- Live data stays on https://ov8era.duckdns.org; this site links to it.
