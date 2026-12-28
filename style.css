@@ -10,10 +10,14 @@
   --todo-line: #e3b341;
   --air: #c2410c;
   --signal: #1d8a5b;
+  --sun: none;
+  --moon: block;
+  --map-air: #c2410c;
   color-scheme: light;
 }
+/* Dark: by the device, or chosen with the menu button (theme.js). Keep the two lists alike. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0f141b;
     --card: #171e27;
     --text: #e6ebf2;
@@ -25,8 +29,28 @@
     --todo-line: #b8922e;
     --air: #fb8a4c;
     --signal: #4cc38a;
+    --sun: block;
+    --moon: none;
+    --map-air: #ff6b5e;
     color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b;
+  --card: #171e27;
+  --text: #e6ebf2;
+  --muted: #9aa6b6;
+  --line: #2a3441;
+  --accent: #58a6ff;
+  --accent-soft: #16273d;
+  --todo-bg: #3a2f12;
+  --todo-line: #b8922e;
+  --air: #fb8a4c;
+  --signal: #4cc38a;
+  --sun: block;
+  --moon: none;
+  --map-air: #ff6b5e;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {
@@ -66,6 +90,20 @@ nav a {
 }
 nav a:hover { color: var(--text); background: var(--accent-soft); }
 nav a.current { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+#theme {
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+#theme:hover { color: var(--text); background: var(--accent-soft); }
+#theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#theme .sun { display: var(--sun); }
+#theme .moon { display: var(--moon); }
 main {
   max-width: 900px;
   margin: 0 auto;
@@ -143,7 +181,7 @@ footer .bar { display: block; }
 
 .netmap-box { overflow-x: auto; margin: 8px 0; }
 .caption { color: var(--muted); font-size: .9rem; }
-@media (prefers-color-scheme: dark) { .netmap-box, .caption { --air: #ff6b5e; } }
+.netmap-box, .caption { --air: var(--map-air); }
 .c-net { color: var(--accent); } .c-air { color: var(--air); } .c-echo { color: var(--signal); }
 .netmap { display: block; width: 100%; min-width: 720px; height: auto; }
 .netmap text { fill: var(--text); }
