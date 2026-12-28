@@ -13,8 +13,12 @@
 </div></header>
 <main>
 <h1>Netværket</h1>
-<p class="lead">Alle stationer mødes på talegruppe 238 på OZ3CC's SvxReflector. Det, én siger, hører alle de andre: på repeateren, på hvert hotspots egen frekvens, i apps og på nettet.</p>
-<svg class="diagram" viewBox="0 0 640 310" role="img" aria-label="SvxReflector (OZ3CC)">
+<p class="lead">OV8ERA-repeateren er koblet sammen med hotspots og apps i et netværk over internettet.</p>
+<p>Taler du ét sted i netværket, høres du alle de andre steder. Du kan altså tale med dem, der bruger repeateren, selv om du er hjemme uden for dens rækkevidde, i sommerhuset eller på rejse.</p>
+<p>Siden er skrevet til radioamatører, der ikke kender SvxLink på forhånd. Den forklarer, hvad netværket er, hvordan det virker, og <a href="#kom-paa">hvordan du kommer på</a>.</p>
+<h2>Sådan hænger det sammen</h2>
+<p>Alle stationer er forbundet til den samme server, OZ3CC's SvxReflector, og mødes på talegruppe 238 (TG 238).</p>
+<svg class="diagram" viewBox="0 0 640 310" role="img" aria-label="Repeateren, hotspots, telefon-apps, SVXConnect på pc og Lyt på nettet er alle forbundet til OZ3CC's SvxReflector på talegruppe 238">
 <line class="net" x1="320" y1="150" x2="70" y2="40"/>
 <line class="net" x1="320" y1="150" x2="570" y2="40"/>
 <line class="net" x1="320" y1="150" x2="70" y2="240"/>
@@ -28,7 +32,7 @@
 <text x="70" y="55" text-anchor="middle">145,750 MHz</text>
 <rect class="node" x="502" y="16" width="136" height="48" rx="8"/>
 <text x="570" y="37" text-anchor="middle" font-weight="600">Hotspots</text>
-<text x="570" y="55" text-anchor="middle">egen simplex-frekvens</text>
+<text x="570" y="55" text-anchor="middle">egen frekvens</text>
 <rect class="node" x="2" y="216" width="136" height="48" rx="8"/>
 <text x="70" y="245" text-anchor="middle" font-weight="600">Telefon-apps</text>
 <rect class="node" x="502" y="216" width="136" height="48" rx="8"/>
@@ -36,25 +40,49 @@
 <rect class="node" x="252" y="246" width="136" height="48" rx="8"/>
 <text x="320" y="275" text-anchor="middle" font-weight="600">Lyt på nettet</text>
 </svg>
-<div class="card"><table class="wide">
-<tr><th>Station</th><th>Forbinder via</th><th>Hvor du hører TG 238</th></tr>
-<tr><td>OV8ERA-repeater</td><td>Internet</td><td>145,750 MHz (indgang 145,150, CTCSS 82,5 Hz)</td></tr>
-<tr><td>Hotspots</td><td>Ethvert wi-fi, også et telefon-hotspot</td><td>Hvert hotspots egen simplex-frekvens, fx 145,300 MHz, CTCSS 82,5 Hz</td></tr>
-<tr><td>Telefon-apps</td><td>Mobildata eller wi-fi</td><td>Telefonen</td></tr>
-<tr><td>SVXConnect til pc</td><td>Internet</td><td>Pc'en (Windows)</td></tr>
-<tr><td>Lyt på nettet</td><td>Browser</td><td>Knappen "Lyt med" på <a href="index.html">forsiden</a>, et par sekunder forsinket</td></tr>
+<h2 id="svxlink">Kort om SvxLink</h2>
+<p>SvxLink er et gratis program med åben kildekode, lavet af og til radioamatører. Det styrer repeatere og hotspots og kan koble dem sammen over internettet. Her er de ord, du vil møde:</p>
+<div class="card scroll"><table>
+<tr><th>Station (node)</th><td>Alt, der er forbundet til reflektoren: repeateren, hotspots og apps på telefon eller pc</td></tr>
+<tr><th>Hotspot</th><td>En lille radiostation med lav effekt, som du har hos dig. Den forbinder din håndstation med internettet</td></tr>
+<tr><th>Reflektor</th><td>En server på internettet, der binder stationerne sammen. Den modtager lyden fra den, der taler, og sender den videre til de andre. SvxReflector er navnet på SvxLinks reflektorprogram</td></tr>
+<tr><th>Talegruppe (TG)</th><td>Et nummer, der virker som en kanal på reflektoren. Kun stationer på samme talegruppe hører hinanden. Her bruger vi TG 238</td></tr>
 </table></div>
+<h2>Sådan går din stemme gennem netværket</h2>
+<ol>
+<li>Du taler i din radio til repeateren eller dit hotspot, eller du taler i en app.</li>
+<li>Lyden sendes over internettet til reflektoren.</li>
+<li>Reflektoren sender lyden videre til alle på TG 238. Repeateren sender den ud på 145,750 MHz, hvert hotspot sender den ud på sin egen frekvens, og apps afspiller den.</li>
+<li>Når en anden svarer, går lyden den modsatte vej tilbage til dig.</li>
+</ol>
 <h2 id="kom-paa">Sådan kommer du på</h2>
-<h3>Med en radio i nærheden af repeateren</h3>
-<p>Brug blot repeateren: frekvenser og tone står på <a href="index.html">forsiden</a>. Intet login nødvendigt.</p>
-<h3>Med et hotspot</h3>
-<p>Et hotspot er en lille boks, der kobler din håndstation til TG 238 overalt, hvor der er wi-fi. Hotspots leveres færdigt indstillet med dit kaldesignal og login. Læs <a href="hotspot.html">vejledningen til hotspottet</a>.</p>
-<h3>Med SVXConnect på telefon eller pc</h3>
-<p>Brug appen <b>SVXConnect</b>, som findes til Android og iPhone. Den findes også til pc (Windows).</p>
-<h3>Med EchoLink</h3>
-<p>Repeateren kan også nås via <a href="https://www.echolink.org">EchoLink</a>: find stationen <b>OV8ERA-R</b> i appen, og opret forbindelse. Det kræver, at dit kaldesignal er godkendt hos EchoLink, men du skal ikke have et login fra OZ3CC.</p>
-<h3>Sådan får du et login</h3>
+<p>Vælg den måde, der passer dig:</p>
+<div class="card scroll"><table class="wide">
+<tr><th>Du bruger</th><th>Du skal have</th><th>Login fra OZ3CC</th></tr>
+<tr><td><a href="#repeater">Repeateren</a></td><td>En FM-radio til 2 m, inden for repeaterens <a href="coverage.html">dækning</a></td><td>Nej</td></tr>
+<tr><td><a href="#hotspot">Et hotspot</a></td><td>Hotspottet, en FM-håndstation til 2 m og wi-fi eller din telefons hotspot</td><td>Ja, det er indstillet ved levering</td></tr>
+<tr><td><a href="#svxconnect">SVXConnect</a></td><td>En telefon eller en Windows-pc med internet</td><td>Ja</td></tr>
+<tr><td><a href="#echolink">EchoLink</a></td><td>EchoLink og et kaldesignal, der er godkendt dér</td><td>Nej</td></tr>
+<tr><td>Bare lytte</td><td>En browser: tryk på "Lyt med" på <a href="index.html">forsiden</a></td><td>Nej</td></tr>
+</table></div>
+<h3 id="repeater">Med en radio i nærheden af repeateren</h3>
+<p>Lyt på 145,750 MHz, og send på 145,150 MHz med CTCSS-tonen 82,5 Hz. Alle data står på <a href="index.html">forsiden</a>.</p>
+<h3 id="hotspot">Med et hotspot</h3>
+<p>Hotspottet er en lille boks, som din håndstation taler med på hotspottets egen frekvens, for eksempel 145,300 MHz. Det virker overalt, hvor der er wi-fi, og leveres færdigt indstillet med dit kaldesignal og login. Læs mere i <a href="hotspot.html">vejledningen til hotspottet</a>.</p>
+<h3 id="svxconnect">Med SVXConnect på telefon eller pc</h3>
+<p>Med appen <b>SVXConnect</b> taler du direkte fra telefonen (Android og iPhone) eller fra en Windows-pc, helt uden radio.</p>
+<h3 id="echolink">Med EchoLink</h3>
+<p>EchoLink er et andet system, der også forbinder radioamatører over internettet. Find stationen <b>OV8ERA-R</b> i <a href="https://www.echolink.org">EchoLink</a>, og opret forbindelse til repeateren.</p>
+<h3 id="login">Sådan får du et login</h3>
 <p>Hvert hotspot, hver app og hver pc skal have sit eget login på reflektoren. Skriv til OZ3CC på <a href="mailto:OZ3CC@envoy.dk">OZ3CC@envoy.dk</a> med dit kaldesignal, og om det er til et hotspot, en telefon-app eller en pc.</p>
+<h2>Godt at vide</h2>
+<ul>
+<li><b>Du taler som på en repeater</b>: én ad gangen og med dit kaldesignal. Hold en kort pause mellem overs, så andre kan komme til.</li>
+<li><b>Vent cirka et sekund, efter at du har trykket på PTT</b>, før du taler. Ellers kan starten af dit over blive klippet.</li>
+<li><b>Mange kan høre dig</b>: alle på talegruppen, alle, der lytter på repeateren, og alle, der lytter med på nettet.</li>
+<li><b>Du skal have licens for at sende</b>, også fra en app, for din stemme sendes ud på amatørbåndet. Alle kan lytte med.</li>
+<li><b>TG 238 gælder kun på denne reflektor.</b> Den er ikke koblet sammen med andre netværk, så det er ikke det samme som TG 238 på DMR.</li>
+</ul>
 </main>
 <footer><div class="bar">Opdateret 28. december 2026</div></footer>
 </body>

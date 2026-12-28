@@ -93,7 +93,7 @@ th { color: var(--muted); font-weight: 600; width: 38%; }
   border-radius: 4px;
 }
 .diagram { width: 100%; height: auto; max-width: 640px; display: block; margin: 8px auto; }
-.diagram text { fill: var(--text); font: 13px system-ui, sans-serif; }
+.diagram text { fill: var(--text); font-family: system-ui, sans-serif; font-size: 13px; }
 .diagram .hub { fill: var(--accent-soft); stroke: var(--accent); }
 .diagram .node { fill: var(--card); stroke: var(--line); }
 .diagram .net { stroke: var(--accent); stroke-width: 2; }
@@ -134,7 +134,7 @@ li { margin: 4px 0; }
 .toc ul { columns: 2; margin: 6px 0 0; padding-left: 20px; }
 .toc a { color: var(--accent); padding: 0; text-decoration: underline; }
 .toc a:hover { background: none; }
-@media (max-width: 560px) { .toc ul { columns: 1; } .scroll { padding: 12px; } }
+@media (max-width: 560px) { .diagram text { font-size: 16px; } .toc ul { columns: 1; } .scroll { padding: 12px; } }
 footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
