@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Netværket · OV8ERA repeater</title>
-<link rel="stylesheet" href="style.css?v=20261228b">
+<link rel="stylesheet" href="style.css?v=20261228c">
 </head>
 <body>
 <header><div class="bar">
@@ -18,28 +18,83 @@
 <p>Siden er skrevet til radioamatører, der ikke kender SvxLink på forhånd. Den forklarer, hvad netværket er, hvordan det virker, og <a href="#kom-paa">hvordan du kommer på</a>.</p>
 <h2>Sådan hænger det sammen</h2>
 <p>Alle stationer er forbundet til den samme server, OZ3CC's SvxReflector, og mødes på talegruppe 238 (TG 238).</p>
-<svg class="diagram" viewBox="0 0 640 310" role="img" aria-label="Repeateren, hotspots, telefon-apps, SVXConnect på pc og Lyt på nettet er alle forbundet til OZ3CC's SvxReflector på talegruppe 238">
-<line class="net" x1="320" y1="150" x2="70" y2="40"/>
-<line class="net" x1="320" y1="150" x2="570" y2="40"/>
-<line class="net" x1="320" y1="150" x2="70" y2="240"/>
-<line class="net" x1="320" y1="150" x2="570" y2="240"/>
-<line class="net" x1="320" y1="150" x2="320" y2="270"/>
-<rect class="hub" x="215" y="118" width="210" height="64" rx="10"/>
-<text x="320" y="145" text-anchor="middle" font-weight="700">SvxReflector (OZ3CC)</text>
-<text x="320" y="166" text-anchor="middle">TG 238</text>
-<rect class="node" x="2" y="16" width="136" height="48" rx="8"/>
-<text x="70" y="37" text-anchor="middle" font-weight="600">OV8ERA-repeater</text>
-<text x="70" y="55" text-anchor="middle">145,750 MHz</text>
-<rect class="node" x="502" y="16" width="136" height="48" rx="8"/>
-<text x="570" y="37" text-anchor="middle" font-weight="600">Hotspots</text>
-<text x="570" y="55" text-anchor="middle">egen frekvens</text>
-<rect class="node" x="2" y="216" width="136" height="48" rx="8"/>
-<text x="70" y="245" text-anchor="middle" font-weight="600">Telefon-apps</text>
-<rect class="node" x="502" y="216" width="136" height="48" rx="8"/>
-<text x="570" y="245" text-anchor="middle" font-weight="600">SVXConnect (pc)</text>
-<rect class="node" x="252" y="246" width="136" height="48" rx="8"/>
-<text x="320" y="275" text-anchor="middle" font-weight="600">Lyt på nettet</text>
-</svg>
+<div class="netmap-box"><svg class="netmap" viewBox="0 0 1200 800" role="img" aria-label="Kort over netværket: SvxReflector på talegruppe 238 i midten, forbundet via internettet til OV8ERA-repeateren, hotspots, telefon-apps, SVXConnect på pc og Lyt med på nettet. EchoLink er forbundet direkte til repeateren.">
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--air)"/></marker>
+<marker id="mc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--signal)"/></marker>
+</defs>
+<!-- forbindelser til reflektoren -->
+<path class="net" d="M300 262C380 268 430 300 474 340" marker-start="url(#ma)" marker-end="url(#ma)"/>
+<path class="net" d="M284 556C372 540 430 490 474 450" marker-start="url(#ma)" marker-end="url(#ma)"/>
+<text x="318" y="590" class="lbl">wi-fi eller mobil</text>
+<path class="net" d="M940 210C840 220 780 280 726 336" marker-start="url(#ma)" marker-end="url(#ma)"/>
+<text x="776" y="206" text-anchor="middle" class="lbl">mobildata</text><text x="776" y="228" text-anchor="middle" class="lbl">eller wi-fi</text>
+<path class="net" d="M930 556C840 540 780 490 726 450" marker-start="url(#ma)" marker-end="url(#ma)"/>
+<path class="net" d="M600 474V612" marker-end="url(#ma)"/>
+<text x="614" y="552" class="lbl">kun lytte</text>
+<!-- reflektoren -->
+<rect x="476" y="306" width="248" height="166" rx="18" class="hubbox"/>
+<text x="600" y="350" text-anchor="middle" class="h" style="font-size:22px;font-weight:700">SvxReflector</text>
+<text x="600" y="396" text-anchor="middle" class="h" style="font-size:38px;font-weight:800">TG 238</text>
+<text x="600" y="434" text-anchor="middle" class="h" style="font-size:16px">drives af OZ3CC</text>
+<!-- EchoLink, direkte til repeateren -->
+<path class="echo" d="M240 132C330 96 420 90 506 98" marker-start="url(#mc)" marker-end="url(#mc)"/>
+<text x="372" y="78" text-anchor="middle" class="ecl">via internettet</text>
+<rect x="522" y="54" width="112" height="76" rx="8" class="o"/><rect x="531" y="63" width="94" height="52" rx="3" class="f"/>
+<path d="M570 130h16l5 16h-26z" class="f"/><rect x="554" y="145" width="48" height="5" rx="2" class="f"/>
+<circle cx="578" cy="89" r="17" class="globe"/><ellipse cx="578" cy="89" rx="7" ry="17" class="globe"/><line x1="561" y1="89" x2="595" y2="89" class="globe"/>
+<rect x="646" y="76" width="42" height="74" rx="8" class="o"/><rect x="652" y="86" width="30" height="50" rx="3" class="f"/><circle cx="667" cy="111" r="8" fill="var(--signal)"/>
+<text x="605" y="184" text-anchor="middle" class="t">EchoLink</text>
+<text x="605" y="208" text-anchor="middle" class="s">OV8ERA-R</text>
+<!-- repeateren -->
+<line x1="190" y1="92" x2="160" y2="250" class="o"/><line x1="190" y1="92" x2="220" y2="250" class="o"/>
+<line x1="178" y1="150" x2="202" y2="150" class="o"/><line x1="172" y1="190" x2="208" y2="190" class="o"/><line x1="167" y1="220" x2="213" y2="220" class="o"/>
+<line x1="179" y1="150" x2="208" y2="190" class="o"/><line x1="172" y1="190" x2="213" y2="220" class="o"/>
+<circle cx="190" cy="88" r="6" class="f"/>
+<path class="rf" d="M172 74a26 26 0 0 1 36 0M162 62a40 40 0 0 1 56 0"/>
+<rect x="148" y="250" width="84" height="16" rx="3" class="f"/>
+<text x="190" y="298" text-anchor="middle" class="t">OV8ERA-repeater</text>
+<text x="190" y="322" text-anchor="middle" class="s">145,750 / 145,150 MHz</text>
+<text x="190" y="344" text-anchor="middle" class="s">CTCSS 82,5 Hz</text>
+<g transform="translate(52 156)"><rect x="0" y="16" width="26" height="54" rx="5" class="o"/><line x1="20" y1="16" x2="20" y2="-4" class="o"/><rect x="5" y="24" width="16" height="12" rx="2" class="f"/></g>
+<path class="rf" d="M86 196C110 186 130 182 150 186" marker-start="url(#mb)" marker-end="url(#mb)"/>
+<text x="36" y="256" class="rfl">radioer</text>
+<!-- hotspots -->
+<rect x="164" y="500" width="110" height="74" rx="10" class="o" opacity=".45"/>
+<rect x="150" y="512" width="110" height="74" rx="10" class="o" opacity=".7"/>
+<line x1="234" y1="524" x2="234" y2="478" class="o"/><circle cx="234" cy="476" r="4" class="f"/>
+<rect x="136" y="524" width="110" height="74" rx="10" class="o"/>
+<rect x="150" y="536" width="44" height="44" rx="4" class="f"/>
+<rect x="156" y="543" width="32" height="5" rx="2" fill="var(--signal)"/>
+<rect x="156" y="554" width="22" height="4" rx="2" fill="var(--card)"/><rect x="156" y="563" width="28" height="4" rx="2" fill="var(--card)"/>
+<circle cx="222" cy="575" r="7" fill="var(--air)"/>
+<text x="190" y="640" text-anchor="middle" class="t">Hotspots</text>
+<text x="190" y="664" text-anchor="middle" class="s">egen simplexfrekvens</text>
+<text x="190" y="686" text-anchor="middle" class="s">CTCSS 82,5 Hz</text>
+<g transform="translate(40 520)"><rect x="0" y="16" width="26" height="54" rx="5" class="o"/><line x1="20" y1="16" x2="20" y2="-4" class="o"/><rect x="5" y="24" width="16" height="12" rx="2" class="f"/></g>
+<path class="rf" d="M74 560C92 552 108 552 128 558" marker-start="url(#mb)" marker-end="url(#mb)"/>
+<text x="24" y="620" class="rfl">radioer</text>
+<!-- telefon-apps -->
+<rect x="970" y="120" width="68" height="124" rx="12" class="o"/><rect x="978" y="136" width="52" height="88" rx="4" class="f"/>
+<circle cx="1004" cy="180" r="16" fill="var(--accent)"/><rect x="999" y="170" width="10" height="16" rx="5" fill="#fff"/><rect x="990" y="232" width="28" height="4" rx="2" class="f"/>
+<text x="1004" y="290" text-anchor="middle" class="t">Telefon-apps</text>
+<text x="1004" y="314" text-anchor="middle" class="s">Android og iPhone</text>
+<!-- pc -->
+<rect x="944" y="500" width="140" height="92" rx="8" class="o"/><rect x="954" y="510" width="120" height="66" rx="3" class="f"/>
+<rect x="964" y="522" width="60" height="6" rx="3" fill="var(--accent)"/><rect x="964" y="536" width="96" height="5" rx="2" fill="var(--card)" opacity=".7"/><rect x="964" y="548" width="80" height="5" rx="2" fill="var(--card)" opacity=".7"/>
+<path d="M1004 592h20l6 22h-32z" class="f"/><rect x="984" y="612" width="60" height="6" rx="3" class="f"/>
+<text x="1014" y="656" text-anchor="middle" class="t">SVXConnect på pc</text>
+<text x="1014" y="680" text-anchor="middle" class="s">Windows</text>
+<!-- lyt med -->
+<rect x="516" y="620" width="168" height="104" rx="8" class="o"/><line x1="516" y1="642" x2="684" y2="642" class="o"/>
+<circle cx="530" cy="631" r="4" fill="var(--air)"/><circle cx="544" cy="631" r="4" class="f"/><circle cx="558" cy="631" r="4" class="f"/>
+<rect x="532" y="656" width="88" height="7" rx="3" class="f"/><rect x="532" y="672" width="136" height="5" rx="2" fill="var(--muted)"/>
+<rect x="532" y="694" width="70" height="20" rx="10" fill="var(--accent)"/><path d="M544 698l9 6l-9 6z" fill="#fff"/>
+<text x="600" y="758" text-anchor="middle" class="t">Lyt med på nettet</text>
+<text x="600" y="782" text-anchor="middle" class="s">knappen på forsiden</text>
+</svg></div>
+<p class="caption"><b class="c-net">Blå</b>: TG 238 over internettet. <b class="c-air">Rød</b>: radio. <b class="c-echo">Grøn</b>: EchoLink, som er forbundet direkte til repeateren og ikke til reflektoren.</p>
 <h2 id="svxlink">Kort om SvxLink</h2>
 <p>SvxLink er et gratis program med åben kildekode, lavet af og til radioamatører. Det styrer repeatere og hotspots og kan koble dem sammen over internettet. Her er de ord, du vil møde:</p>
 <div class="card scroll"><table>
