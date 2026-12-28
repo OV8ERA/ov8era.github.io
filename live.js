@@ -42,6 +42,16 @@ function renderAir() {
     info.textContent = h ? "Senest: " + h.call + ", " + when(h.start) : "";
   }
 }
+// Stations on the reflector (without OZ3CC-W, the technical node behind the web stream) and web listeners
+function renderOnline() {
+  let text = "–";
+  if (net && net.online && Date.now() - netOk < 15000) {
+    const n = net.nodes.filter(x => x.call !== "OZ3CC-W").length;
+    text = n + (n === 1 ? " station" : " stationer");
+    if (net.listeners != null) text += " · " + net.listeners + (net.listeners === 1 ? " lytter" : " lyttere") + " på nettet";
+  }
+  $("online").textContent = "Forbundet lige nu: " + text;
+}
 let netTried = false;
 async function pollNet() {
   try {
@@ -51,6 +61,7 @@ async function pollNet() {
   } catch (e) { /* renderAir() shows it once the data is old */ }
   netTried = true;
   renderAir();
+  renderOnline();
   setTimeout(pollNet, document.hidden ? 15000 : 2000);
 }
 
