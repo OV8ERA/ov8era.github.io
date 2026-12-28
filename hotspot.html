@@ -13,10 +13,13 @@
 </div></header>
 <main>
 <h1>OV8ERA Hotspot</h1>
-<p class="lead">Dit hotspot kobler din håndstation til talegruppe 238 på OZ3CC's SvxReflector. OZ3CC har allerede indstillet det med dit kaldesignal, dit login til reflektoren og din frekvens. Du skal kun forbinde det til dit wi-fi fra din telefon.</p>
+<p class="lead">OV8ERA Hotspot er et specialbygget radiomodul, udviklet af OZ3CC til brug sammen med OV8ERA-repeateren.</p>
+<p>Hotspottet forbinder sig via internettet til OZ3CC's SvxLink-reflektor, som repeateren også er forbundet til. Med din almindelige FM-håndstation kan du derfor tale med alle SvxLink-stationer på samme talegruppe (som standard TG 238), også repeateren, selv om du er uden for repeaterens rækkevidde. Du skal blot have wi-fi eller din telefons hotspot.</p>
+<p>Du behøver ikke kende noget til SvxLink på forhånd. OZ3CC har allerede indstillet hotspottet med dit kaldesignal, dit login til reflektoren og din frekvens. Du skal kun forbinde det til dit wi-fi fra din telefon.</p>
 <p>Displayet og indstillingssiden er på engelsk. De engelske ord, du møder dér, står med fed skrift her i vejledningen.</p>
 <p>Vejledningen findes også <a href="https://ov8era.duckdns.org/manual">på engelsk</a>.</p>
 <nav class="toc" aria-label="Indhold"><b>Indhold</b><ul>
+<li><a href="#svxlink">Kort om SvxLink</a></li>
 <li><a href="#om">Om dit hotspot</a></li>
 <li><a href="#start">Første start</a></li>
 <li><a href="#wifi-start">Forbind det til dit wi-fi</a></li>
@@ -31,6 +34,29 @@
 <li><a href="#data">Tekniske data</a></li>
 <li><a href="#ansvar">God praksis og dit ansvar</a></li>
 </ul></nav>
+<h2 id="svxlink">Kort om SvxLink</h2>
+<p>SvxLink er et gratis program med åben kildekode, lavet af og til radioamatører. Det styrer repeatere og hotspots og kan koble dem sammen over internettet. Du møder disse ord i vejledningen:</p>
+<div class="card scroll"><table>
+<tr><th>Hotspot</th><td>En lille radiostation med lav effekt, som du har hos dig. Den forbinder din håndstation med internettet</td></tr>
+<tr><th>Station (node)</th><td>Alt, der er forbundet til reflektoren: repeateren, hotspots og apps på telefon eller pc</td></tr>
+<tr><th>Reflektor</th><td>En server på internettet, der binder stationerne sammen. Den modtager lyden fra den, der taler, og sender den videre til de andre</td></tr>
+<tr><th>Talegruppe (TG)</th><td>Et nummer, der virker som en kanal på reflektoren. Kun stationer på samme talegruppe hører hinanden. Her bruger vi TG 238</td></tr>
+</table></div>
+<p>Sådan går din stemme gennem systemet:</p>
+<ol>
+<li>Du taler i din håndstation på hotspottets frekvens.</li>
+<li>Hotspottet modtager dig og sender lyden over internettet til reflektoren.</li>
+<li>Reflektoren sender lyden videre til alle på TG 238. Repeateren sender den ud på 145,750 MHz, og hvert hotspot sender den ud på sin egen frekvens.</li>
+<li>Når en anden svarer, går lyden den modsatte vej og kommer ud af din håndstation.</li>
+</ol>
+<p>Godt at vide, før du går i gang:</p>
+<ul>
+<li><b>Du taler som på en repeater</b>: én ad gangen, med PTT og dit kaldesignal. Lyden er cirka et sekund undervejs.</li>
+<li><b>Du skal bruge en almindelig FM-håndstation til 2 m</b>, som kan sende en CTCSS-tone. Du skal ikke bruge en digital radio.</li>
+<li><b>Du skal have licens</b>, for både din håndstation og hotspottet sender på amatørbåndet.</li>
+<li><b>Mange kan høre dig</b>: alle på talegruppen, alle, der lytter på repeateren, og alle, der lytter med på nettet.</li>
+<li><b>TG 238 gælder kun på denne reflektor.</b> Den er ikke koblet sammen med andre netværk, så det er ikke det samme som TG 238 på DMR.</li>
+</ul>
 <h2 id="om">Om dit hotspot</h2>
 <p>Hotspottet er en lille VHF FM-simplexstation: en Raspberry Pi med et radiomodul på 0,5 W, et farvedisplay, en trykknap og programmet SvxLink. Det kommer på netværket via wi-fi, så det virker hjemme, i klubben og på din telefons hotspot.</p>
 <p>Når du taler i din håndstation, sendes din stemme til OZ3CC's SvxReflector på talegruppe (TG) 238. Alle på TG 238 hører dig: OV8ERA-repeateren (145,750/145,150 MHz), andre hotspots og telefon-apps. Alt, hvad de siger, kommer ud af hotspottet på din frekvens.</p>
