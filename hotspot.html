@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotspot vejledning · OV8ERA repeater</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">OV8ERA</a>
+<nav><a href="index.html">Forside</a><a href="coverage.html">Dækning</a><a href="network.html">Netværket</a><a href="connect.html">Kom på</a><a href="hotspot.html" class="current" aria-current="page">Hotspot vejledning</a></nav>
+</div></header>
+<main>
+<h1>Hotspot vejledning</h1>
+<p class="lead">Dit hotspot kobler din håndstation til talegruppe 238 på OZ3CC's SvxReflector. OZ3CC har allerede indstillet det med dit kaldesignal, dit login til reflektoren og din frekvens. Du skal kun forbinde det til dit wi-fi fra din telefon.</p>
+<p>Displayet og indstillingssiden er på engelsk. De engelske ord, du møder dér, står med fed skrift her i vejledningen.</p>
+<p>Vejledningen findes også <a href="https://ov8era.duckdns.org/manual">på engelsk</a>.</p>
+<nav class="toc" aria-label="Indhold"><b>Indhold</b><ul>
+<li><a href="#om">Om dit hotspot</a></li>
+<li><a href="#start">Første start</a></li>
+<li><a href="#wifi-start">Forbind det til dit wi-fi</a></li>
+<li><a href="#knap">Knappen</a></li>
+<li><a href="#indstillinger">Indstillingssiden</a></li>
+<li><a href="#wifi">Wi-fi-netværk</a></li>
+<li><a href="#radio">Indstil din radio</a></li>
+<li><a href="#qso">Sådan taler du med andre</a></li>
+<li><a href="#display">Displayet</a></li>
+<li><a href="#dtmf">DTMF-kommandoer</a></li>
+<li><a href="#fejl">Fejlfinding</a></li>
+<li><a href="#data">Tekniske data</a></li>
+<li><a href="#ansvar">God praksis og dit ansvar</a></li>
+</ul></nav>
+<h2 id="om">Om dit hotspot</h2>
+<p>Hotspottet er en lille VHF FM-simplexstation: en Raspberry Pi med et radiomodul på 0,5 W, et farvedisplay, en trykknap og programmet SvxLink. Det kommer på netværket via wi-fi, så det virker hjemme, i klubben og på din telefons hotspot.</p>
+<p>Når du taler i din håndstation, sendes din stemme til OZ3CC's SvxReflector på talegruppe (TG) 238. Alle på TG 238 hører dig: OV8ERA-repeateren (145,750/145,150 MHz), andre hotspots og telefon-apps. Alt, hvad de siger, kommer ud af hotspottet på din frekvens.</p>
+<div class="card scroll"><table>
+<tr><th>Hvad er det</th><td>Din personlige forbindelse mellem din håndstation og TG 238</td></tr>
+<tr><th>Rækkevidde</th><td>Nogle få hundrede meter (0,5 W)</td></tr>
+<tr><th>Netværk</th><td>OZ3CC's SvxReflector, talegruppe 238</td></tr>
+<tr><th>Kræver</th><td>Wi-fi med internet, en strømforsyning på 5 V og 3 A samt antennen</td></tr>
+<tr><th>Du får af OZ3CC</th><td>Hotspottet, indstillet med dit kaldesignal, dit login til reflektoren og din frekvens</td></tr>
+<tr><th>Kan ikke</th><td>EchoLink, DMR, D-STAR eller andre digitale typer</td></tr>
+</table></div>
+<p>Alt undtagen dit wi-fi er allerede gemt i hotspottet, så det går i luften, så snart det har internet.</p>
+<h2 id="start">Første start</h2>
+<p>Sæt antennen på, før du tilslutter strømmen. Hotspottet kan sende, så snart det starter, og det kan ødelægge radiomodulet at sende uden antenne.</p>
+<ol>
+<li>Skru antennen på antennestikket.</li>
+<li>Tilslut en strømforsyning på 5 V og mindst 3 A (USB-C). En svag telefonoplader får hotspottet til at genstarte.</li>
+<li>Vent cirka et minut. Displayet viser <b>STARTING</b> (blå) og derefter <b>READY</b> (grøn).</li>
+<li>Første gang kender hotspottet ikke dit wi-fi. Efter 2 minutter åbner det sit eget opsætningsnetværk: se næste afsnit.</li>
+</ol>
+<p>Når den nederste linje på displayet viser reflektoren med <b>TG 238</b> i grønt, er hotspottet forbundet og klar. Indstil din håndstation (se <a href="#radio">Indstil din radio</a>), og prøv Parrot-testen: tryk <code>1#</code>.</p>
+<p>Sluk hotspottet ved at holde knappen inde i 10 sekunder, slippe den og vente, til displayet viser <b>SHUTTING DOWN</b>. Derefter kan du tage strømmen fra. Et kort tryk på knappen starter det igen, så længe strømmen stadig er tilsluttet.</p>
+<h2 id="wifi-start">Forbind det til dit wi-fi</h2>
+<p>Hav navn og adgangskode til dit wi-fi klar. Det skal kun gøres én gang. Derefter går hotspottet selv på dit wi-fi.</p>
+<ol>
+<li>Cirka 2 minutter efter at du har tændt det, bliver displayet lilla og viser <b>SETUP</b> med navnet på opsætningsnetværket. Det er dit kaldesignal med -Setup, for eksempel <b>OZ5WC-Setup</b>.</li>
+<li>Vælg det netværk på din telefon. Der er ingen adgangskode. Telefonen advarer måske om, at der ikke er internet: bliv på netværket alligevel.</li>
+<li>Som regel åbner en side af sig selv (“Log på netværk” eller lignende). Hvis ikke, så åbn <b>http://10.42.0.1</b> i telefonens browser.</li>
+<li>Vælg dit eget netværk, skriv adgangskoden (øje-knappen viser, hvad du har skrevet), behold den foreslåede prioritet, og gem.</li>
+<li>Hotspottet lukker opsætningsnetværket og går på dit wi-fi. Inden for et minut bliver den øverste linje på displayet grøn, og hotspottet får forbindelse til reflektoren.</li>
+</ol>
+<p>Vil du senere tilføje flere netværk, for eksempel din telefons hotspot eller klubbens wi-fi, så se <a href="#wifi">Wi-fi-netværk</a>.</p>
+<h2 id="knap">Knappen</h2>
+<p>Knappen virker, når du slipper den. Mens du holder den inde, viser displayet, hvad der vil ske, og en bjælke, der fyldes op.</p>
+<div class="card scroll"><table class="wide">
+<tr><th>Tryk</th><th>Hvad sker der</th></tr>
+<tr><td>Kort tryk</td><td>Skifter mellem statusskærmen og siden <b>INFO</b>. Under indstilling: forlader indstillingerne. Når hotspottet er lukket ned: starter det igen</td></tr>
+<tr><td>Hold i 5 s</td><td>Åbner indstillingssiden (displayet viser <b>CONFIGURE</b> og derefter <b>SETTINGS</b>)</td></tr>
+<tr><td>Hold i 10 s</td><td>Lukker hotspottet sikkert ned (displayet viser <b>SHUT DOWN</b> og derefter <b>SHUTTING DOWN</b>)</td></tr>
+<tr><td>Hold i 20 s eller mere</td><td>Ingenting: trykket annulleres</td></tr>
+</table></div>
+<p>Slipper du efter mellem 2 og 5 sekunder, sker der ingenting. INFO-siden går selv tilbage til statusskærmen efter 30 sekunder.</p>
+<h2 id="indstillinger">Indstillingssiden</h2>
+<p>Du skal kun bruge indstillingssiden, hvis du vil ændre noget: hotspottet virker, som det er leveret. Siden findes kun, når du har åbnet den med knappen. Det, at man skal holde knappen inde på selve enheden, er beskyttelsen, så siden har ikke sin egen adgangskode. Den lukker 15 minutter efter din sidste handling, 1 minut efter at du har gemt, når du trykker på <b>Leave settings</b>, eller ved et kort tryk på knappen.</p>
+<p>Øverst på siden ser du dit kaldesignal, frekvens, toner, sendeeffekt, og om der er forbindelse til reflektoren. Afsnittene kan foldes ud og ind:</p>
+<div class="card scroll"><table class="wide">
+<tr><th>Afsnit</th><th>Indstilling</th><th>Område</th><th>Ved levering</th></tr>
+<tr><td><b>Reflector</b></td><td><b>Call sign</b>: det kaldesignal, hotspottet identificerer sig med</td><td>dit eget kaldesignal</td><td>dit kaldesignal</td></tr>
+<tr><td><b>Reflector</b></td><td><b>Login name</b>: dit login til reflektoren</td><td>bogstaver, tal og -</td><td>fra OZ3CC, normalt dit kaldesignal med -H</td></tr>
+<tr><td><b>Reflector</b></td><td><b>Password</b>: vises aldrig, kun “set” (gemt) eller “not set” (ikke gemt). Lad feltet stå tomt for at beholde den. Skift den kun, når OZ3CC giver dig en ny</td><td>fra OZ3CC</td><td>gemt</td></tr>
+<tr><td><b>Reflector</b></td><td><b>Talk group</b>: 238 er OV8ERA-netværket. Et andet nummer når kun hotspots, der bruger samme nummer</td><td>1–99999</td><td>238</td></tr>
+<tr><td><b>Radio</b></td><td><b>Frequency</b>: frekvensen</td><td>144,000–146,000 MHz i trin på 12,5 kHz</td><td>aftalt med OZ3CC</td></tr>
+<tr><td><b>Radio</b></td><td><b>Access tone</b>: den tone, din håndstation skal sende</td><td>ingen eller en CTCSS-tone</td><td>82,5 Hz</td></tr>
+<tr><td><b>Radio</b></td><td><b>Transmit tone</b>: den tone, hotspottet sender</td><td>ingen eller en CTCSS-tone</td><td>ingen (anbefales)</td></tr>
+<tr><td><b>Radio</b></td><td><b>Squelch</b>: hvor kraftigt et signal skal være</td><td>0 (åben) – 8 (kun kraftige)</td><td>4</td></tr>
+<tr><td><b>Radio</b></td><td><b>Receive level</b>: hvor kraftigt du høres på netværket</td><td>10–80 %</td><td>40 %</td></tr>
+<tr><td><b>Radio</b></td><td><b>Transmit level</b>: hvor kraftigt hotspottet lyder i din radio. For højt giver forvrænget lyd</td><td>30–80 %</td><td>70 %</td></tr>
+<tr><td><b>Radio</b></td><td><b>Transmit power</b>: sendeeffekt. Høj effekt kræver en strømforsyning med overskud</td><td>low 0,5 W, high 1 W</td><td>low</td></tr>
+</table></div>
+<p><b>Save and apply</b> gemmer både Reflector og Radio. Hotspottet er ude af luften i cirka 20 sekunder, mens ændringerne træder i kraft. Har du kun ændret de to lydniveauer, virker de med det samme: hotspottet bliver i luften, og siden bliver åben, så du kan prøve dem med Parrot-testen og justere igen.</p>
+<p>Siden har også:</p>
+<ul>
+<li><b>Wi-Fi networks</b> og <b>Add a Wi-Fi network</b>: se <a href="#wifi">Wi-fi-netværk</a>.</li>
+<li><b>Parrot test</b>: hotspottet afspiller det, du siger, så du kan kontrollere frekvens, tone og lyd. Tryk på den, tal i din håndstation, slip PTT, og lyt. Forbindelsen til reflektoren holder pause imens. Testen stopper af sig selv 60 sekunder efter dit sidste over eller med <b>Stop Parrot</b>.</li>
+<li><b>Restart hotspot</b>: genstarter programmet, for eksempel hvis displayet viser FAILED.</li>
+<li><b>Download settings</b>: gemmer dine indstillinger som en lille tekstfil uden adgangskoder.</li>
+</ul>
+<p>Alle felter til adgangskoder har en øje-knap, der viser, hvad du skriver, så du kan kontrollere det, før du gemmer. Gemte adgangskoder vises aldrig.</p>
+<h2 id="wifi">Wi-fi-netværk</h2>
+<p>Hotspottet kan huske flere wi-fi-netværk og vælger selv det bedste inden for rækkevidde. Prioriteten afgør, hvilket der vinder, når der er flere: det højeste tal vinder. Forslag: hjemme 25, klub eller sommerhus 20, telefonens hotspot 10.</p>
+<h3>Tilføj eller ret netværk derhjemme</h3>
+<p>Åbn indstillingssiden (hold knappen inde i 5 s). Under <b>Wi-Fi networks</b> ser du alle gemte netværk, om de er inden for rækkevidde, og hvor kraftigt signalet er. For hvert netværk kan du ændre prioriteten, skifte adgangskoden eller slette det. Under <b>Add a Wi-Fi network</b> tilføjer du et nyt fra listen over netværk inden for rækkevidde, eller ved at skrive navnet på et skjult netværk.</p>
+<p>Det netværk, hotspottet bruger lige nu, kan kun få en ny prioritet, og det sidste gemte netværk kan ikke slettes. På den måde kan siden aldrig afbryde sin egen forbindelse.</p>
+<h3>Brug din telefons hotspot</h3>
+<p>Tilføj din telefons hotspot som ethvert andet netværk, med en lav prioritet. Når du er væk fra dine andre netværk, bruger hotspottet telefonens internet. Forbindelsen til reflektoren virker fint på den måde. Den bruger lidt mobildata, når der er trafik.</p>
+<h3>Et nyt sted: opsætningsnetværket</h3>
+<p>Når hotspottet har været uden wi-fi i 2 minutter, åbner det sit eget åbne opsætningsnetværk, opkaldt efter dit kaldesignal, for eksempel <b>OZ5WC-Setup</b>. Displayet bliver lilla og viser <b>SETUP</b> med de enkelte trin.</p>
+<ol>
+<li>Vælg det opsætningsnetværk, displayet viser, på din telefon.</li>
+<li>Som regel åbner en side af sig selv. Hvis ikke, så åbn <b>http://10.42.0.1</b>.</li>
+<li>Vælg netværket, skriv adgangskoden, vælg en prioritet, og gem.</li>
+<li>Hotspottet lukker opsætningsnetværket og opretter forbindelse. Displayet er tilbage til normalt inden for et minut.</li>
+</ol>
+<p>Denne enkle side kan kun tilføje nye netværk. Den kan ikke ændre eller slette gemte netværk, så en forbipasserende kan ikke overtage dit hotspot. Vil du have adgang til alle indstillinger, så hold knappen inde i 5 s, mens opsætningsnetværket er åbent, og genindlæs siden.</p>
+<p>Hvis ingen af de gemte netværk dukker op igen, bliver opsætningsnetværket ved med at være åbent. Hvert 5. minut lukker det kort for at lede efter dine gemte netværk.</p>
+<h2 id="radio">Indstil din radio</h2>
+<p>Læg disse indstillinger i en hukommelseskanal på din håndstation, og brug den til hotspottet:</p>
+<div class="card scroll"><table class="wide">
+<tr><th>Indstilling</th><th>Værdi</th></tr>
+<tr><td>Frekvens</td><td>Dit hotspots frekvens (standard er 145,300 MHz)</td></tr>
+<tr><td>Modulation</td><td>FM (bred, 25 kHz)</td></tr>
+<tr><td>Shift</td><td>Ingen (simplex)</td></tr>
+<tr><td>Tone</td><td><b>TONE</b> (send CTCSS), 82,5 Hz</td></tr>
+<tr><td>Tonesquelch</td><td>Slået fra</td></tr>
+<tr><td>Sendeeffekt</td><td>Lav er nok tæt på hotspottet</td></tr>
+</table></div>
+<p>Hotspottet lytter kun til signaler med tonen 82,5 Hz. Uden tonen ignorerer hotspottet dig helt, og displayet viser ikke RECEIVING.</p>
+<p>Indstil radioen til <b>TONE</b> (send kun tonen), ikke <b>TSQL</b> eller <b>CTCSS squelch</b> (send og kræv den). Hotspottet sender uden tone, fordi nogle radioer gengiver tonen som en brummen. Med TSQL forbliver din radio tavs, og du hører intet fra netværket.</p>
+<p>Kontrollér indstillingerne med Parrot-testen: tryk <code>1#</code> på tastaturet (se <a href="#dtmf">DTMF-kommandoer</a>), eller brug knappen på indstillingssiden.</p>
+<h2 id="qso">Sådan taler du med andre</h2>
+<p>Tryk på PTT, vent cirka et sekund, og tal så som på en repeater. Du skal ikke kalde noget nummer op: hotspottet sender altid til talegruppe 238, og du hører TG 238, når du ikke selv sender.</p>
+<ol>
+<li>Lyt først. Se på displayet eller på <a href="index.html">forsiden</a>, om nogen taler.</li>
+<li>Tryk på PTT, og vent et sekund, så forsinkelsen på netværket ikke klipper starten af dit over.</li>
+<li>Sig dit kaldesignal, for eksempel “OZ5WC lytter på 238”.</li>
+<li>Slip PTT. Svar kommer ud af hotspottet cirka et sekund efter, at den anden station begynder at tale.</li>
+</ol>
+<p>Godt at vide:</p>
+<ul>
+<li><b>Hold en kort pause mellem overs.</b> Hotspottet kører simplex: mens det sender trafik fra netværket, kan det ikke høre dig, så du kan ikke bryde ind.</li>
+<li><b>En udsendelse afbrydes efter 5 minutter.</b> Det beskytter radiomodulet.</li>
+<li><b>Ingen toner, når der bliver stille.</b> 30 sekunder efter den sidste trafik går talegruppen i hvile uden toner.</li>
+<li><b>Dit hotspot identificerer sig i CW.</b> Når det har sendt, sender det dit kaldesignal i morse ved næste hele 10. minut (25 WPM). Et hotspot i hvile sender aldrig af sig selv.</li>
+<li><b>Repeaterens egne meldinger bliver lokale.</b> OV8ERA's identifikation hvert 20. minut sendes ikke ud på netværket.</li>
+</ul>
+<h3>Følg med uden radio</h3>
+<p>På <a href="index.html">forsiden</a> kan du se, hvem der er i luften, og høre TG 238 direkte i din browser med knappen <b>Lyt med</b>. Lyden er et par sekunder forsinket (op til cirka 10 sekunder i nogle browsere). Statussiden <a href="https://ov8era.duckdns.org">https://ov8era.duckdns.org</a> (på engelsk) viser også, hvilke stationer der er forbundet, og fanen <b>Telemetry</b> viser OV8ERA-repeaterens tilstand.</p>
+<h2 id="display">Displayet</h2>
+<p>Statusskærmen viser hotspottets tilstand, oppefra og ned:</p>
+<div class="card scroll"><table class="wide">
+<tr><th>Del af skærmen</th><th>Hvad den viser</th></tr>
+<tr><td>Øverste linje</td><td>Wi-fi-signal, netværkets navn og klokken. Grøn = internet OK, gul = wi-fi uden internet, rød = intet wi-fi</td></tr>
+<tr><td>Anden linje</td><td>Dit kaldesignal</td></tr>
+<tr><td>Statusfelt</td><td><b>READY</b> (grøn: klar), <b>RECEIVING</b> (gul: det hører dig), <b>TRANSMITTING</b> (rød: sender trafik fra netværket), <b>STARTING</b> (blå: starter), <b>STOPPED</b> (stoppet) eller <b>FAILED</b> (fejl), og hvor længe det aktuelle over har varet</td></tr>
+<tr><td>Frekvenslinje</td><td>Frekvens og adgangstone</td></tr>
+<tr><td>Signalbjælke og graf</td><td>Hvor kraftigt hotspottet hører dig, 0–100 %. Grafen viser de seneste minutter. De gule dele er dér, hvor det hørte dig</td></tr>
+<tr><td>Aktivitetslinje</td><td>Hvem der taler på netværket, for eksempel <b>TG 238: OV8ERA</b>, og de sidst modtagne DTMF-cifre</td></tr>
+<tr><td>Reflektorlinje</td><td><b>Refl. LAN</b> eller <b>Refl. internet</b>, derefter talegruppen og de andre stationer: <b>TG 238 · OV8ERA</b>, <b>TG 238 · alone</b> (alene) eller <b>TG 238 · 2 others</b> (2 andre). Grøn = hvile, gul = trafik. Ellers <b>connecting...</b> (forbinder) eller <b>OFF</b></td></tr>
+</table></div>
+<p>Andre skærme:</p>
+<ul>
+<li><b>INFO</b> (kort tryk på knappen): hotspottets IP-adresser, wi-fi-netværk og signal, internet, reflektor, forbundne stationer, og hvor længe det har kørt. Går tilbage til statusskærmen efter 30 sekunder.</li>
+<li><b>NEW HOTSPOT / Not configured</b> (orange): der er ikke gemt noget kaldesignal, og senderen er slået fra. Kontakt OZ3CC.</li>
+<li><b>SETUP</b> (lilla): intet wi-fi, så opsætningsnetværket er åbent. Se <a href="#wifi">Wi-fi-netværk</a>.</li>
+<li><b>SETTINGS</b> (orange): indstillingssiden er åben, og adressen vises. <b>Applying settings…</b> betyder, at hotspottet er ude af luften i cirka 20 sekunder.</li>
+<li><b>HOLD</b>, <b>CONFIGURE</b>, <b>SHUT DOWN</b>: det, der sker, hvis du slipper knappen nu.</li>
+</ul>
+<h2 id="dtmf">DTMF-kommandoer</h2>
+<p>Tryk på PTT, tast cifrene på radioens tastatur, og slip PTT. Hotspottet svarer selv på kommandoerne og sender dem ikke ud på netværket.</p>
+<div class="card scroll"><table class="wide">
+<tr><th>Taster</th><th>Hvad de gør</th></tr>
+<tr><td><code>0#</code></td><td>Help: talt hjælp til hotspottets funktioner (på engelsk)</td></tr>
+<tr><td><code>1#</code></td><td>Parrot: sig noget, slip PTT, og hotspottet afspiller det. Brug det til at kontrollere din lyd og dit signal</td></tr>
+<tr><td><code>#</code></td><td>Forlad den aktive funktion (Help eller Parrot)</td></tr>
+</table></div>
+<p>Mens Help eller Parrot er aktiv, går dine overs ikke ud på netværket. Funktionen slår selv fra cirka et minut efter sidste aktivitet. Tryk <code>#</code> for at forlade den før.</p>
+<h2 id="fejl">Fejlfinding</h2>
+<p>De fleste problemer skyldes radioens toneindstilling, wi-fi eller login til reflektoren. Kontrollér dem først.</p>
+<div class="card scroll"><table class="wide">
+<tr><th>Problem</th><th>Sandsynlig årsag</th><th>Gør sådan</th></tr>
+<tr><td>Displayet viser aldrig RECEIVING, når du sender</td><td>Ingen 82,5 Hz-tone, forkert frekvens, eller shift er slået til</td><td>Kontrollér radioen: TONE 82,5 Hz, simplex, hotspottets frekvens</td></tr>
+<tr><td>Du hører intet fra netværket</td><td>Radioen står på TSQL / tonesquelch</td><td>Indstil radioen til kun TONE</td></tr>
+<tr><td>Andre hører ikke starten af dit over</td><td>Du taler lige efter tryk på PTT</td><td>Vent et sekund efter tryk på PTT</td></tr>
+<tr><td>Indstillingssiden: “login refused by the reflector”</td><td>Forkert login eller adgangskode</td><td>Kontrollér begge dele med OZ3CC, skriv dem igen, og gem</td></tr>
+<tr><td>Indstillingssiden: “waiting for the reflector to sign the certificate” i mere end et minut</td><td>Reflektoren afviser et nyt certifikat til et login, der allerede har et, for eksempel efter at kortet er skiftet</td><td>Hotspottet virker stadig med din adgangskode. Kontakt OZ3CC for at få det gamle certifikat fjernet på reflektoren</td></tr>
+<tr><td>Reflektorlinjen viser <b>connecting...</b> eller <b>OFF</b></td><td>Intet internet, forkert login, eller reflektoren er nede</td><td>Se på wi-fi-farven i øverste linje. Åbn indstillingssiden, og se under Status. Se statussiden på din telefon</td></tr>
+<tr><td>Øverste linje er rød, og derefter kommer en lilla SETUP-skærm</td><td>Intet gemt wi-fi inden for rækkevidde</td><td>Tilføj netværket fra din telefon (se <a href="#wifi-start">Forbind det til dit wi-fi</a>)</td></tr>
+<tr><td>Øverste linje er gul</td><td>Wi-fi uden internet, for eksempel en login-side på et hotel</td><td>Brug et andet netværk eller din telefons hotspot</td></tr>
+<tr><td>Din lyd er for høj, for lav eller forvrænget</td><td>Radioen er for tæt på, eller lydniveauerne passer ikke</td><td>Prøv Parrot-testen, flyt radioen lidt væk, og juster Receive level og Transmit level på indstillingssiden</td></tr>
+<tr><td>Hotspottet genstarter af sig selv</td><td>For svag strømforsyning</td><td>Brug en strømforsyning på 5 V og 3 A og et kort kabel</td></tr>
+<tr><td>Displayet bliver ved med at vise STARTING eller viser FAILED</td><td>Programmet startede ikke</td><td>Tryk på Restart hotspot på indstillingssiden, eller luk ned (hold i 10 s), tag strømmen fra, vent 10 sekunder, og tilslut igen</td></tr>
+<tr><td>Displayet viser NEW HOTSPOT, efter at det har virket</td><td>Kortet er skiftet eller nulstillet</td><td>Kontakt OZ3CC: hotspottet skal indstilles igen</td></tr>
+<tr><td>Displayet er mørkt, og intet reagerer</td><td>Hotspottet er lukket ned</td><td>Tryk én gang på knappen, eller tag strømmen fra, og tilslut igen</td></tr>
+</table></div>
+<p>Hjælper intet af dette, så skriv ned, hvad displayet og Status på indstillingssiden viser, og kontakt OZ3CC.</p>
+<p><b>Hvis SD-kortet går i stykker</b>, så kontakt OZ3CC for at få et nyt, indstillet med dit kaldesignal og login. Derefter forbinder du hotspottet til dit wi-fi igen.</p>
+<h2 id="data">Tekniske data</h2>
+<div class="card scroll"><table>
+<tr><th>Kaldesignal i luften</th><td>Dit eget, indstillet af OZ3CC</td></tr>
+<tr><th>Login til reflektoren</th><td>Fra OZ3CC, normalt dit kaldesignal med -H</td></tr>
+<tr><th>Frekvens</th><td>144,000–146,000 MHz FM simplex i trin på 12,5 kHz (standard 145,300)</td></tr>
+<tr><th>Adgangstone</th><td>CTCSS 82,5 Hz er påkrævet. Hotspottet sender ingen tone (begge dele kan ændres)</td></tr>
+<tr><th>Sendeeffekt</th><td>0,5 W (low) eller 1 W (high)</td></tr>
+<tr><th>Tidsgrænse</th><td>5 minutter pr. udsendelse</td></tr>
+<tr><th>Identifikation</th><td>Dit kaldesignal i CW, 25 WPM, ved næste hele 10. minut efter at hotspottet har sendt</td></tr>
+<tr><th>Netværk</th><td>OZ3CC's SvxReflector (reflector.oz3cc.duckdns.org), talegruppe 238</td></tr>
+<tr><th>Computer</th><td>Raspberry Pi 4B med SvxLink 26.05</td></tr>
+<tr><th>Radiomodul</th><td>SA818-V</td></tr>
+<tr><th>Strøm</th><td>5 V, mindst 3 A, USB-C</td></tr>
+<tr><th>Wi-fi</th><td>2,4 GHz og 5 GHz</td></tr>
+</table></div>
+<p>Programmet kan også køre på en Raspberry Pi 3B, men det er ikke afprøvet endnu. En Pi 3B har kun wi-fi på 2,4 GHz og kræver en god strømforsyning på 5 V og 2,5 A (micro-USB).</p>
+<h2 id="ansvar">God praksis og dit ansvar</h2>
+<p>Hotspottet sender af sig selv, når der kommer trafik fra netværket. Det er altså en ubemandet station under din licens, og du har ansvaret for den.</p>
+<ul>
+<li><b>Brug kun dit eget kaldesignal.</b> Dit hotspot identificerer sig med dit kaldesignal. Skift det aldrig til en andens på indstillingssiden.</li>
+<li><b>Bliv på en ledig simplexfrekvens.</b> Din frekvens er valgt sammen med OZ3CC. Ændrer du den, så følg den nationale båndplan: hold dig fra repeateres ind- og udgange, kaldefrekvensen og APRS (144,800 MHz). Lyt på frekvensen et stykke tid, før du bruger den.</li>
+<li><b>Hold afstand til andre hotspots på samme frekvens.</b> To hotspots inden for hinandens rækkevidde får hinanden til at sende. Møder du et andet, så flyt det ene til en anden frekvens.</li>
+<li><b>Brug det kun dér, hvor din licens tillader ubemandet drift.</b></li>
+<li><b>Lad antennen sidde på</b>, når strømmen er tilsluttet.</li>
+<li><b>Hold dit login og din adgangskode for dig selv.</b> De hører til dit hotspot. Tror du, at en anden har fået fat i dem, så bed OZ3CC om en ny adgangskode.</li>
+<li><b>Luk det ned med knappen</b> (hold i 10 s), før du tager strømmen fra. Tag strømmen fra, når du er væk i længere tid, eller hvis det forstyrrer andre.</li>
+</ul>
+</main>
+<footer><div class="bar">Opdateret 28. december 2026</div></footer>
+</body>
+</html>
