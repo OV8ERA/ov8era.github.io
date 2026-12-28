@@ -8,6 +8,8 @@ TG 238 network, for any ham. Plain HTML and CSS, served as is by GitHub Pages (n
 - `hotspot.html`: the hotspot user manual in Danish, a translation of `docs/USER_MANUAL.md` (repo
   OZ3CC/svxLink_HotSpot) without its annex. Its section "SvxLink in
   brief" is on `network.html` instead. When the English manual changes, change this page too.
+- After changing `live.js` or `style.css`, change the `?v=...` after their names in every page. Otherwise
+  browsers can combine a new page with an old saved copy for up to 10 minutes.
 - Edit a page directly on github.com (pencil icon, then Commit changes); GitHub Pages republishes it
   within a minute or two.
 
