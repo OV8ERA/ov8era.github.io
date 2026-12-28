@@ -11,4 +11,6 @@ TG 238 network, for any ham. Plain HTML and CSS, served as is by GitHub Pages (n
 Rules:
 - Nothing private on this public site: no IP addresses, passwords, keys, Wi-Fi details, site access
   details or users' personal data.
-- Live data stays on https://ov8era.duckdns.org; this site links to it.
+- Live data comes from https://ov8era.duckdns.org. The front page's Live box (`live.js`) reads its public
+  status, telemetry and audio stream; everything else is linked. MainFrame must allow this site to read
+  the data (`Access-Control-Allow-Origin` in `web/install_web.sh`, repo OZ3CC/svxLink_Reflector).

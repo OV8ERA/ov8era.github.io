@@ -9,28 +9,33 @@
 <body>
 <header><div class="bar">
 <h1 class="site"><a class="brand" href="index.html">OV8ERA</a></h1>
-<nav><a href="index.html" class="current" aria-current="page">Forside</a><a href="using.html">Brug af repeateren</a><a href="coverage.html">Dækning</a><a href="network.html">Netværket</a><a href="connect.html">Kom på</a></nav>
+<nav><a href="index.html" class="current" aria-current="page">Forside</a><a href="coverage.html">Dækning</a><a href="network.html">Netværket</a><a href="connect.html">Kom på</a></nav>
 </div></header>
 <main>
-<p class="lead">En VHF FM-repeater i Helsingør som drives af EDR's Helsingør afdeling, OZ8ERA.<br>Repeateren er via internettet koblet sammen med et netværk af hotspots og apps på talegruppe 238.<br> Repeateren kan også tilgås via ECHOLINK som OV8ERA-R</p>
+<p class="lead">En VHF FM-repeater i Helsingør som drives af EDR's Helsingør afdeling, OZ8ERA.</p>
+<div class="card live">
+<div class="air" id="air"><span class="dot"></span><b id="air-call">Henter livedata …</b><span class="note" id="air-info"></span></div>
+<div class="signal stale" id="signal">
+<div class="row"><span>Signalstyrke modtaget på repeaterens radio</span><b id="rssi">–</b></div>
+<div class="meter" id="meter" role="meter" aria-label="Signalstyrke modtaget på repeaterens radio i dBm" aria-valuemin="-136" aria-valuemax="-60"><span id="rssi-bar"></span></div>
+</div>
+<div class="play"><button id="listen" type="button"><span class="icon"></span><span id="listen-text">Lyt med</span></button><span class="note" id="listen-note" aria-live="polite">Lyden er ca. 5 sekunder forsinket.</span></div>
+<audio id="player" preload="none"></audio>
+<p class="note">Signalstyrken vises kun for radioer, der sender til repeateren. Taler nogen fra et hotspot eller en app, hører du dem uden udslag på bjælken.</p>
+</div>
 <div class="card"><table>
 <tr><th>Udgang (du lytter på)</th><td>145,750 MHz</td></tr>
 <tr><th>Indgang (du sender på)</th><td>145,150 MHz (−600 kHz)</td></tr>
 <tr><th>Adgangstone</th><td>CTCSS 82,5 Hz</td></tr>
 <tr><th>Modulation</th><td>FM</td></tr>
-<tr><th>Netværk</th><td>Talegruppe 238 på OZ3CC's SvxReflector</td></tr>
 <tr><th>Identifikation</th><td>Hvert 20. minut (kl. :00, :20 og :40)</td></tr>
 <tr><th>Placering</th><td>Lokator JO66HB</td></tr>
 <tr><th>Antenne</th><td>24 m over terræn, i kote 32 m</td></tr>
 <tr><th>Sendeeffekt</th><td>10 W</td></tr>
-<tr><th>Dækning</th><td>Nordsjælland, København og en stor del af Skåne: se <a href="coverage.html">Dækning</a></td></tr>
 </table></div>
-<h2>Live</h2>
-<p>Se hvem der er i luften, lyt med i din browser og se repeaterens måledata på <a href="https://ov8era.duckdns.org">ov8era.duckdns.org</a>:
-<a href="https://ov8era.duckdns.org">status og Lyt</a> · <a href="https://ov8era.duckdns.org/network">netværk</a> · <a href="https://ov8era.duckdns.org/telemetry">telemetri</a>.</p>
-<h2>Hvem driver OV8ERA</h2>
-<p>OV8ERA drives af EDR's lokalafdeling i Helsingør, OZ8ERA.<br>Repeateransvarlig: OZ1PW.</p>
+<p>Repeateren er via internettet koblet sammen med et netværk af hotspots og apps på talegruppe 238 (SvxLink Reflector).<br>Repeateren kan også tilgås via ECHOLINK som OV8ERA-R.<br>Repeateransvarlig: OZ1PW.</p>
 </main>
-<footer><div class="bar">OV8ERA · 2 m FM-repeater på TG 238 · Live status: <a href="https://ov8era.duckdns.org">ov8era.duckdns.org</a> · Opdateret 28. december 2026</div></footer>
+<footer><div class="bar">Opdateret 28. december 2026</div></footer>
+<script src="live.js"></script>
 </body>
 </html>

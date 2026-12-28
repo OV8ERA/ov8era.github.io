@@ -8,6 +8,8 @@
   --accent-soft: #e7f0ff;
   --todo-bg: #fff4d6;
   --todo-line: #e3b341;
+  --air: #c2410c;
+  --signal: #1d8a5b;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -21,6 +23,8 @@
     --accent-soft: #16273d;
     --todo-bg: #3a2f12;
     --todo-line: #b8922e;
+    --air: #fb8a4c;
+    --signal: #4cc38a;
     color-scheme: dark;
   }
 }
@@ -96,6 +100,32 @@ th { color: var(--muted); font-weight: 600; width: 38%; }
 .map { display: block; width: 100%; height: auto; border-radius: 6px; }
 figure { margin: 16px 0; }
 figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+.note { color: var(--muted); font-size: 0.9rem; }
+.live > * { margin: 0 0 16px; }
+.live > :last-child { margin-bottom: 0; }
+.air { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.air b { font-size: 1.25rem; }
+.air .dot { align-self: center; width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.air.on .dot { background: var(--air); }
+.air.on b { color: var(--air); }
+.air .note, .signal b { font-variant-numeric: tabular-nums; }
+.signal .row { display: flex; justify-content: space-between; gap: 12px; }
+.signal .row b { white-space: nowrap; }
+.signal .meter { height: 14px; margin-top: 6px; border-radius: 7px; background: var(--line); overflow: hidden; }
+.signal .meter span { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--muted); transition: width .3s; }
+.signal .meter span.open { background: var(--signal); }
+.signal.stale { color: var(--muted); }
+.play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.play button {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 20px; border: 0; border-radius: 999px;
+  background: var(--accent); color: var(--card);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.play button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.play button.on { background: var(--air); }
+.play .icon { border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent currentColor; }
+.play .on .icon { width: 12px; height: 12px; border: 0; background: currentColor; }
 footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
