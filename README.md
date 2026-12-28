@@ -5,6 +5,8 @@ TG 238 network, for any ham. Plain HTML and CSS, served as is by GitHub Pages (n
 
 - The site is in Danish only (one set of pages at the root).
 - `style.css`: shared styles (light and dark).
+- `apps.html`: guide to the phone app SVXConnect (login, settings, troubleshooting). Prices and system
+  requirements were read from the app stores in December 2026.
 - `hotspot.html`: the hotspot user manual in Danish, a translation of `docs/USER_MANUAL.md` (repo
   OZ3CC/svxLink_HotSpot) without its annex. Its section "SvxLink in
   brief" is on `network.html` instead. When the English manual changes, change this page too.

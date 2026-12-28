@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps · OV8ERA repeater</title>
+<link rel="stylesheet" href="style.css?v=20261228b">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">OV8ERA</a>
+<nav><a href="index.html">Forside</a><a href="coverage.html">Dækning</a><a href="network.html">Netværket</a><a href="hotspot.html">Hotspot</a><a href="apps.html" class="current" aria-current="page">Apps</a></nav>
+</div></header>
+<main>
+<h1>Apps</h1>
+<p class="lead">Med en app på telefonen kan du tale på OV8ERA-netværket uden radio, overalt hvor der er mobildata eller wi-fi.</p>
+<p>Der findes flere apps, der kan forbinde til et SvxLink-netværk som vores. Vi anbefaler <b>SVXConnect</b>, som findes til både Android og iPhone. Siden her viser trin for trin, hvordan du kommer i gang, også hvis du aldrig har brugt sådan en app før. Vil du vide, hvordan netværket virker, så læs <a href="network.html">Netværket</a>.</p>
+<h2>Det skal du bruge</h2>
+<ul>
+<li><b>Licens og kaldesignal.</b> Det, du siger i appen, sendes ud på amatørbåndet af repeateren og hotspots.</li>
+<li><b>Et login fra OZ3CC</b> (se <a href="#login">trin 1</a>).</li>
+<li><b>En telefon med appen</b> (se <a href="#hent">trin 2</a>).</li>
+</ul>
+<h2 id="login">Trin 1: Få et login</h2>
+<p>Skriv til OZ3CC med dit kaldesignal, og at du vil bruge SVXConnect på Android eller iPhone. Adressen står nederst på <a href="index.html">forsiden</a>. Du får:</p>
+<ul>
+<li><b>Et loginnavn</b>: dit kaldesignal med en endelse, for eksempel <b>OZ1ABC-M</b>.</li>
+<li><b>En adgangskode</b>, som kun er din. Giv den ikke videre: den, der har den, kan sende i dit navn.</li>
+</ul>
+<p>Hver enhed skal have sit eget login. Har du både telefon og tablet, så bed om to.</p>
+<h2 id="hent">Trin 2: Hent appen</h2>
+<div class="card scroll"><table class="wide">
+<tr><th>Telefon</th><th>Hent</th><th>Kræver</th><th>Pris</th></tr>
+<tr><td>Android</td><td><a href="https://play.google.com/store/apps/details?id=com.gururf.svxconnect">SVXConnect i Google Play</a></td><td>Android 12 eller nyere</td><td>75 kr.</td></tr>
+<tr><td>iPhone og iPad</td><td><a href="https://apps.apple.com/dk/app/svxconnect-portable/id6774793618">SVXConnect Portable i App Store</a></td><td>iOS 17 eller nyere</td><td>79 kr.</td></tr>
+</table></div>
+<p>Priserne er fra december 2026 og kan ændre sig. Appen er lavet af RF.Guru, ikke af OZ3CC.</p>
+<h2 id="opsaet">Trin 3: Indstil appen</h2>
+<p>Åbn appen, og find indstillingerne for forbindelsen. Appen er på engelsk, og felterne kan hedde lidt forskelligt fra version til version. Udfyld dem sådan:</p>
+<div class="card scroll"><table class="wide">
+<tr><th>Felt</th><th>Skriv</th></tr>
+<tr><td>Server, host eller reflector</td><td><b>reflector.oz3cc.duckdns.org</b></td></tr>
+<tr><td>Port (hvis appen spørger)</td><td><b>5300</b></td></tr>
+<tr><td>Callsign</td><td>Dit loginnavn med endelsen, for eksempel <b>OZ1ABC-M</b></td></tr>
+<tr><td>Password</td><td>Adgangskoden fra OZ3CC. Der er forskel på store og små bogstaver</td></tr>
+<tr><td>Talkgroup (TG)</td><td><b>238</b></td></tr>
+<tr><td>Monitored talkgroups</td><td><b>238</b>, så du hører, når nogen taler</td></tr>
+</table></div>
+<p>Kan appen logge ind på flere måder, så vælg kaldesignal og adgangskode (<b>Callsign + Password</b>).</p>
+<h3 id="certifikat">Hvis appen ikke har et felt til adgangskode</h3>
+<p>Nogle versioner logger ind med et certifikat i stedet, og så skal OZ3CC godkende din telefon første gang:</p>
+<ol>
+<li>Skriv dit loginnavn og din rigtige e-mailadresse. <b>Skriv aldrig adgangskoden i feltet til e-mail.</b></li>
+<li>Tryk på <b>Connect</b>. Forbindelsen bliver afvist i første omgang. Det er normalt.</li>
+<li>Skriv til OZ3CC, at du har prøvet. Når din telefon er godkendt, kan du forbinde. Det skal kun gøres én gang, medmindre du geninstallerer appen eller skifter telefon.</li>
+</ol>
+<h2 id="forbind">Trin 4: Forbind, og lyt</h2>
+<ol>
+<li>Tryk på <b>Connect</b>. Spørger telefonen, om appen må bruge mikrofonen, så svar ja. Ellers kan ingen høre dig.</li>
+<li>Åbn <a href="index.html">forsiden</a>. Tallet ved “Forbundet lige nu” skal stige med én, når du er på.</li>
+<li>Lyt lidt først. Der er stille, når ingen taler.</li>
+</ol>
+<h2 id="tal">Trin 5: Tal</h2>
+<ol>
+<li>Tryk på PTT-knappen på skærmen. Du kan enten holde den inde, mens du taler, eller trykke én gang for at starte og én gang for at stoppe, alt efter hvad du vælger i appen.</li>
+<li>Vent cirka et sekund, og sig så dit kaldesignal, for eksempel “OZ1ABC lytter på 238”.</li>
+<li>Afslut udsendelsen, og lyt efter svar. Hold en kort pause mellem overs, så andre kan komme til.</li>
+</ol>
+<p>Dit loginnavn vises på <a href="index.html">forsiden</a>, mens du taler.</p>
+<h2>Gode råd</h2>
+<ul>
+<li><b>Skru ned for andre modtagere.</b> Står din radio eller “Lyt med” tændt i samme rum, kan det give hyl og ekko.</li>
+<li><b>Brug gerne et headset.</b> Det giver ofte bedre lyd, og appen kan bruge Bluetooth.</li>
+<li><b>Husk at afslutte din udsendelse.</b> Så længe du sender, sender repeateren også, og andre kan ikke komme til.</li>
+<li><b>Hold øje med dataforbruget</b> i udlandet. Appen bruger mobildata, når der er trafik.</li>
+<li><b>Bliv på TG 238.</b> På andre talegrupper hører repeateren og de andre dig ikke.</li>
+</ul>
+<h2>Hvis det ikke virker</h2>
+<div class="card scroll"><table class="wide">
+<tr><th>Problem</th><th>Prøv dette</th></tr>
+<tr><td>Appen kan ikke finde serveren</td><td>Kontrollér, at adressen er skrevet rigtigt, og at telefonen har internet. Prøv med mobildata i stedet for wi-fi: nogle netværk spærrer for port 5300</td></tr>
+<tr><td>Login bliver afvist</td><td>Kontrollér loginnavnet med endelsen og adgangskoden. Har appen kun et felt til e-mail, så se <a href="#certifikat">afsnittet om certifikat</a></td></tr>
+<tr><td>Forbindelsen afbrydes hele tiden</td><td>Samme login må kun bruges på én enhed ad gangen</td></tr>
+<tr><td>Du er forbundet, men hører intet</td><td>Kontrollér, at TG 238 er valgt, og at der er skruet op. Se på <a href="index.html">forsiden</a>, om nogen taler</td></tr>
+<tr><td>Andre kan ikke høre dig</td><td>Giv appen lov til at bruge mikrofonen i telefonens indstillinger, og kontrollér, at TG 238 er valgt</td></tr>
+<tr><td>Forbindelsen forsvinder, når skærmen slukker</td><td>Giv appen lov til at køre i baggrunden i telefonens indstillinger</td></tr>
+</table></div>
+<p>Hjælper det ikke, så skriv til OZ3CC (adressen står nederst på <a href="index.html">forsiden</a>). Fortæl, hvilken telefon du har, og hvad appen skriver. Send ikke din adgangskode.</p>
+<h2>Andre muligheder</h2>
+<ul>
+<li><b>Pc:</b> SVXConnect findes også til <a href="https://apps.microsoft.com/detail/9P3Q98DJXXZS">Windows</a>. Den logger ind med certifikat, som beskrevet <a href="#certifikat">ovenfor</a>, og skal have sit eget login.</li>
+<li><b>Andre apps:</b> <a href="https://latry.app/">Latry</a> og <a href="https://voxlink.jcalado.com/">VoxLink</a> er gratis og bruger også server, port, loginnavn, adgangskode og talegruppe. Vi kan ikke love hjælp til dem.</li>
+<li><b>Bare lytte:</b> brug knappen “Lyt med” på <a href="index.html">forsiden</a>. Det kræver hverken app eller login.</li>
+</ul>
+</main>
+<footer><div class="bar">Opdateret 28. december 2026</div></footer>
+</body>
+</html>
