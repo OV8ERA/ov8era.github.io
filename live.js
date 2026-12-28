@@ -105,7 +105,7 @@ function stopPlayer() {
   player.pause(); player.removeAttribute("src"); player.load();
   player.playbackRate = 1;
 }
-function started(mine) { if (mine === session) setListening(true, "Du lytter. Stille mellem overs."); }
+function started(mine) { if (mine === session) setListening(true, "Du lytter."); }
 function failed(mine, note) {
   if (mine !== session) return;
   stopPlayer();

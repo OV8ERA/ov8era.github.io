@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OV8ERA repeater</title>
-<link rel="stylesheet" href="style.css?v=20261228a">
+<link rel="stylesheet" href="style.css?v=20261228b">
 </head>
 <body>
 <header><div class="bar">
@@ -14,15 +14,15 @@
 <main>
 <p class="lead">En VHF FM-repeater i Helsingør som drives af EDR's Helsingør afdeling, OZ8ERA.</p>
 <div class="card live">
+<div class="play"><button id="listen" type="button"><span class="icon"></span><span id="listen-text">Lyt med</span></button><span class="note" id="listen-note" aria-live="polite">Lyden er et par sekunder forsinket.</span></div>
 <div class="air" id="air"><span class="dot"></span><b id="air-call">Henter livedata …</b><span class="note" id="air-info"></span></div>
-<div class="note" id="online">Forbundet lige nu: –</div>
 <div class="signal stale" id="signal">
 <div class="row"><span>Signalstyrke modtaget på repeaterens radio</span><b id="rssi">–</b></div>
 <div class="meter" id="meter" role="meter" aria-label="Signalstyrke modtaget på repeaterens radio i dBm" aria-valuemin="-136" aria-valuemax="-60"><span id="rssi-bar"></span></div>
 </div>
-<div class="play"><button id="listen" type="button"><span class="icon"></span><span id="listen-text">Lyt med</span></button><span class="note" id="listen-note" aria-live="polite">Lyden er et par sekunder forsinket.</span></div>
 <audio id="player" preload="none"></audio>
 <p class="note">Signalstyrken vises kun for radioer, der sender til repeateren. Taler nogen fra et hotspot eller en app, hører du dem uden udslag på bjælken.</p>
+<div class="note" id="online">Forbundet lige nu: –</div>
 </div>
 <div class="card"><table>
 <tr><th>Udgang (du lytter på)</th><td>145,750 MHz</td></tr>
@@ -37,6 +37,6 @@
 <p>Repeateren er via internettet koblet sammen med et netværk af hotspots og apps på talegruppe 238 (SvxLink Reflector).<br>Repeateren kan også tilgås via ECHOLINK som OV8ERA-R.<br>Repeateransvarlig: OZ1PW.</p>
 </main>
 <footer><div class="bar">Opdateret 28. december 2026</div></footer>
-<script src="live.js?v=20261228a"></script>
+<script src="live.js?v=20261228b"></script>
 </body>
 </html>
