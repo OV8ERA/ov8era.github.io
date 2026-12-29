@@ -133,6 +133,14 @@ th { color: var(--muted); font-weight: 600; width: 38%; }
 .map { display: block; width: 100%; height: auto; border-radius: 6px; }
 figure { margin: 16px 0; }
 figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+/* Picture on the right, text beside it; picture first on phones */
+.side { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 24px; align-items: flex-start; margin: 16px 0; }
+.side > figure { flex: 0 0 90px; box-sizing: border-box; padding: 9px; margin: 0; }
+.side > div > :first-child { margin-top: 0; }
+@media (max-width: 600px) {
+  .side { display: block; }
+  .side > figure { max-width: 90px; margin: 0 0 16px; }
+}
 .note { color: var(--muted); font-size: 0.9rem; }
 .live > * { margin: 0 0 16px; }
 .live > :last-child { margin-bottom: 0; }
